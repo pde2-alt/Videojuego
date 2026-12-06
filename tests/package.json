@@ -1,0 +1,14 @@
+{
+  "name": "angry-train-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Headless checks for ANGRY TRAIN (jsdom + @napi-rs/canvas)",
+  "scripts": {
+    "test": "node validate.js && node unit.test.js && node ramp.test.js && node pit.test.js && node traverse.test.js && node ids.test.js",
+    "shots": "node shots.js"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^0.1.44",
+    "jsdom": "^24.0.0"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "types": {
+    "sedan": {
+      "name": "Sedan",
+      "emoji": "\ud83d\ude97",
+      "hp": 40,
+      "atkMin": 8,
+      "atkMax": 12,
+      "xp": 30,
+      "color": "#3b82f6"
+    },
+    "suv": {
+      "name": "SUV",
+      "emoji": "\ud83d\ude99",
+      "hp": 60,
+      "atkMin": 12,
+      "atkMax": 16,
+      "xp": 45,
+      "color": "#22c55e"
+    },
+    "truck": {
+      "name": "Truck",
+      "emoji": "\ud83d\ude9a",
+      "hp": 90,
+      "atkMin": 16,
+      "atkMax": 22,
+      "xp": 70,
+      "color": "#a855f7"
+    },
+    "boss": {
+      "name": "CAR FACTORY",
+      "emoji": "\ud83c\udfed",
+      "hp": 220,
+      "atkMin": 14,
+      "atkMax": 20,
+      "xp": 200,
+      "color": "#ef4444"
+    }
+  },
+  "moves": [
+    {
+      "id": "attack",
+      "name": "\u2694\ufe0f Attack",
+      "cost": 20,
+      "unlock": 1
+    },
+    {
+      "id": "defend",
+      "name": "\ud83d\udee1\ufe0f Defend",
+      "cost": 8,
+      "unlock": 1
+    },
+    {
+      "id": "heal",
+      "name": "\ud83e\udea8 Coal",
+      "cost": 15,
+      "unlock": 1
+    },
+    {
+      "id": "flee",
+      "name": "\ud83c\udfc3 Flee",
+      "cost": 10,
+      "unlock": 1
+    },
+    {
+      "id": "ram",
+      "name": "\ud83d\udc02 Ram",
+      "cost": 35,
+      "unlock": 3
+    },
+    {
+      "id": "steam",
+      "name": "\ud83d\udca8 Steam Blast",
+      "cost": 45,
+      "unlock": 4
+    },
+    {
+      "id": "screech",
+      "name": "\ud83d\udd14 Brake Screech",
+      "cost": 30,
+      "unlock": 5
+    }
+  ],
+  "intents": {
+    "attack": "\ud83d\ude97 steady hit",
+    "heavy": "\ud83d\udca5 revving up \u2014 heavy hit",
+    "wagon": "\ud83d\ude83 going for your wagons",
+    "oil": "\ud83d\udee2\ufe0f oil slick \u2014 your next hit may miss",
+    "guard": "\ud83d\udee1\ufe0f bracing behind its shield"
+  }
+}

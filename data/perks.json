@@ -1,0 +1,32 @@
+[
+  {
+    "id": "steamvalve",
+    "name": "\ud83d\udca8 Steam Valve",
+    "desc": "Steam Blast costs 30 \u26a1 and burns one turn longer."
+  },
+  {
+    "id": "brakes",
+    "name": "\ud83d\udede Air Brakes",
+    "desc": "Defend refunds 35 \u26a1 instead of 20."
+  },
+  {
+    "id": "workshop",
+    "name": "\ud83d\udd27 Workshop",
+    "desc": "+40 max HP and a full repair."
+  },
+  {
+    "id": "heavy",
+    "name": "\u2699\ufe0f Heavy Metal",
+    "desc": "+8 ATK \u2014 everything hits harder."
+  },
+  {
+    "id": "flow",
+    "name": "\ud83d\udca8 Flow State",
+    "desc": "Momentum builds 50% faster."
+  },
+  {
+    "id": "coal",
+    "name": "\ud83e\udea8 Coal Reserve",
+    "desc": "Coal heals 50 HP instead of 30."
+  }
+]

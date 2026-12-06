@@ -1,0 +1,68 @@
+{
+  "canvas": {
+    "width": 960,
+    "height": 540
+  },
+  "physics": {
+    "gravity": 0.6,
+    "jumpVelocity": -13.5,
+    "doubleJumpVelocity": -11,
+    "maxFallSpeed": 16,
+    "groundY": 470,
+    "railLaunchVelocity": -7.4,
+    "groundYOffset": 70
+  },
+  "player": {
+    "startHp": 100,
+    "startMaxHp": 100,
+    "startAtk": 15,
+    "startSpeed": 4.6,
+    "speedPerLevel": 0.25,
+    "startCoal": 3,
+    "grindSpeed": 8.6,
+    "trickBoost": 1.5,
+    "trickFrames": 120,
+    "rampBoostFrames": 48,
+    "doubleJumpWindowMs": 300,
+    "wagons": 3,
+    "hpPerLevel": 20,
+    "atkPerLevel": 5,
+    "staminaPerLevel": 6,
+    "healOnLevelUp": 25
+  },
+  "battle": {
+    "stamina": {
+      "attack": 20,
+      "trick": 50,
+      "defend": 8,
+      "heal": 15,
+      "flee": 10
+    },
+    "staminaRegen": 24,
+    "defendRegen": 20
+  },
+  "levels": {
+    "groundY": 470,
+    "ghostStep": 8,
+    "parTime": [
+      150,
+      195,
+      180,
+      165,
+      175
+    ],
+    "gradeValue": {
+      "S": 4,
+      "A": 3,
+      "B": 2,
+      "C": 1
+    }
+  },
+  "momentum": {
+    "max": 5,
+    "step": 20,
+    "decayGround": 1.1,
+    "decayAir": 0.6,
+    "duration": 150
+  }
+}

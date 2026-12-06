@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>ANGRY TRAIN — Road to the Car Factory</title>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/hud.css">
+  <link rel="stylesheet" href="styles/screens.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Top HUD -->
+    <header id="hud" hidden>
+      <div class="hud-left">
+        <span id="hud-level" class="pill">Lv 1</span>
+        <span id="hud-wagons" class="pill wagons" title="Wagons = Health">🚂🚃🚃🚃</span>
+        <div class="bar-wrap" title="HP">
+          <div id="hp-bar" class="bar hp"></div>
+          <span id="hp-text">100/100</span>
+        </div>
+        <div class="bar-wrap xp" title="XP">
+          <div id="xp-bar" class="bar xp-fill"></div>
+          <span id="xp-text">0 XP</span>
+        </div>
+      </div>
+      <div class="hud-center">
+        <span id="hud-location">Outskirts Rails</span>
+        <span id="hud-objective">Reach the end →</span>
+        <span id="grind-badge" class="grind-badge" hidden>⚡ GRINDING</span>
+      </div>
+      <div class="hud-right">
+        <span id="hud-coal" class="pill">🪨 Coal x3</span>
+        <span id="hud-score" class="pill">Score 0</span>
+        <button id="btn-mute" class="icon-btn" title="Music (M)">🎵</button>
+        <button id="btn-pause" class="icon-btn" title="Pause (ESC)">⏸</button>
+      </div>
+    </header>
+
+    <!-- Game canvas -->
+    <div id="stage">
+      <canvas id="game" width="960" height="540"></canvas>
+
+      <!-- Touch controls -->
+      <div id="touch-controls" hidden>
+        <div class="tc-left">
+          <button id="tc-left" class="tc-btn">◀</button>
+          <button id="tc-right" class="tc-btn">▶</button>
+        </div>
+        <div class="tc-right">
+          <button id="tc-trick" class="tc-btn">TRICK</button>
+          <button id="tc-jump" class="tc-btn big">JUMP</button>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div id="toast" hidden></div>
+    </div>
+
+    <!-- TITLE SCREEN -->
+    <section id="screen-title" class="screen">
+      <div class="panel title-panel">
+        <div class="logo">🚂💢</div>
+        <h1>ANGRY TRAIN</h1>
+        <p class="subtitle">Road to the Car Factory</p>
+        <p class="pitch">Cars replaced you. You are furious.<br>Cross the rails, smash through traffic, and <strong>destroy the Car Factory</strong>.</p>
+        <div class="controls-grid">
+          <div><kbd>A</kbd><kbd>D</kbd> Move</div>
+          <div><kbd>SPACE</kbd> Jump / kick off a rail</div>
+          <div><kbd>SPACE ×2</kbd> Trick (XP + Speed)</div>
+          <div><kbd>ESC</kbd> Pause</div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-start" class="btn primary">▶ Start Adventure</button>
+          <button id="btn-how" class="btn">How to Play</button>
+        </div>
+        <p class="hint">Touch a car to start a turn-based battle. Lose wagons when you take damage!</p>
+        <p class="hint">🏅 Best score: <span id="best-score">0</span></p>
+      </div>
+    </section>
+
+    <!-- HOW TO PLAY -->
+    <section id="screen-how" class="screen" hidden>
+      <div class="panel">
+        <h2>How to Play</h2>
+        <ul class="how-list">
+          <li><strong>Platforming:</strong> Run with <kbd>A</kbd>/<kbd>D</kbd> (or arrows). Jump with <kbd>SPACE</kbd> / <kbd>W</kbd>.</li>
+          <li><strong>Parkour Trick:</strong> Press <kbd>SPACE</kbd> again in mid-air to flip. Tricks grant <strong>XP</strong> and a <strong>speed boost</strong>.</li>
+          <li><strong>Detection:</strong> Touch a car to trigger a <strong>turn-based battle</strong>. Jump over cars to avoid them — and earn bonus XP!</li>
+          <li><strong>Health = Wagons:</strong> You have 3 wagons (100 HP). Damage detaches wagons. Collect <strong>coal 🪨</strong> to repair.</li>
+          <li><strong>RPG Leveling:</strong> Win battles and do tricks to earn XP. Level up for more HP, attack and speed.</li>
+          <li><strong>Grind rails ⚡:</strong> drop onto the steel rails strung over the gaps to grind. Sparks fly, you move faster than running, and <kbd>SPACE</kbd> kicks you off with a hop.</li>
+          <li><strong>Battle stamina ⚡:</strong> inside a battle every move costs stamina — Attack 20, Trick Strike 50, Defend 8, Coal 15, Flee 10 — and you recover 24 at the end of each round. Defend also gives +20 back, so it is your recovery turn.</li>
+          <li><strong>Momentum ×1–×5:</strong> chain tricks, grinds, rail links and stomps without getting hit to build a combo — it boosts speed and XP.</li>
+          <li><strong>Stomp a car:</strong> land on one from above to crush it without a fight (or soften it for the battle). Touch one from the side and the battle starts.</li>
+          <li><strong>Rusted rails &amp; crushers:</strong> dashed <em>RUST</em> rails collapse after ~165 px — hop off in time. Crushers slam on a timer; slip through while the plate is up.</li>
+          <li><strong>Medals &amp; ghost:</strong> every clear is graded <strong>S/A/B/C</strong>. Your fastest run returns as a translucent BEST train, so you can race yourself.</li>
+          <li><strong>Battle:</strong> each enemy telegraphs its next move; read it, then answer. New moves unlock as you level, and level-ups let you pick a perk.</li>
+          <li><strong>Goal:</strong> Clear 3 levels and defeat the <strong>Car Factory Boss</strong> to win.</li>
+        </ul>
+        <div class="btn-row"><button id="btn-how-back" class="btn primary">Back</button></div>
+      </div>
+    </section>
+
+    <!-- PAUSE -->
+    <section id="screen-pause" class="screen" hidden>
+      <div class="panel">
+        <h2>Paused</h2>
+        <p id="pause-stats" class="muted"></p>
+        <div class="btn-col">
+          <button id="btn-resume" class="btn primary">Resume</button>
+          <button id="btn-restart-level" class="btn">Restart Level</button>
+          <button id="btn-quit-title" class="btn">Quit to Title</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL COMPLETE -->
+    <section id="screen-level" class="screen" hidden>
+      <div class="panel">
+        <h2 id="level-title">Level Complete!</h2>
+        <p id="level-stats" class="muted"></p>
+        <p id="level-story" class="story"></p>
+        <div class="btn-row"><button id="btn-next-level" class="btn primary">Next Level →</button></div>
+      </div>
+    </section>
+
+    <!-- PERK PICKER -->
+    <section id="screen-perk" class="screen" hidden>
+      <div class="panel">
+        <h2>⭐ Level Up!</h2>
+        <p class="muted">Pick one upgrade for the angry train.</p>
+        <div id="perk-options" class="perk-options"></div>
+      </div>
+    </section>
+
+    <!-- GAME OVER -->
+    <section id="screen-over" class="screen" hidden>
+      <div class="panel">
+        <h2>💥 Derailled!</h2>
+        <p class="pitch">All your wagons are gone. The cars win... this time.</p>
+        <p id="over-stats" class="muted"></p>
+        <div class="btn-row">
+          <button id="btn-retry" class="btn primary">Retry Level</button>
+          <button id="btn-over-title" class="btn">Title</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VICTORY -->
+    <section id="screen-win" class="screen" hidden>
+      <div class="panel">
+        <h2>🏆 Factory Destroyed!</h2>
+        <p class="pitch">You smashed the Car Factory. Rails are yours again, angry train!</p>
+        <p id="win-stats" class="muted"></p>
+        <div class="btn-row">
+          <button id="btn-win-again" class="btn primary">Play Again</button>
+          <button id="btn-win-title" class="btn">Title</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BATTLE OVERLAY -->
+    <section id="screen-battle" class="screen battle" hidden>
+      <div class="battle-wrap">
+        <div class="battle-head">
+          <h2 id="battle-title">⚔️ Battle!</h2>
+          <span id="battle-sub" class="muted">A car blocks your path!</span>
+        </div>
+
+        <div class="battle-arena">
+          <div class="fighter player-side">
+            <div class="sprite" id="battle-player-sprite">🚂</div>
+            <div class="fighter-name">Angry Train <span id="battle-player-lv" class="lv">Lv 1</span></div>
+            <div class="bar-wrap"><div id="battle-player-hp" class="bar hp"></div><span id="battle-player-hp-text"></span></div>
+            <div class="bar-wrap stamina-mini" title="Stamina — every move spends it">
+              <div id="battle-stamina" class="bar stamina"></div>
+              <span id="battle-stamina-text">⚡ 100/100</span>
+            </div>
+            <div class="wagons-mini" id="battle-player-wagons">🚃🚃🚃</div>
+            <div id="battle-player-status" class="statuses"></div>
+          </div>
+          <div class="vs">VS</div>
+          <div class="fighter enemy-side">
+            <div class="sprite" id="battle-enemy-sprite">🚗</div>
+            <div class="fighter-name" id="battle-enemy-name">Sedan</div>
+            <div class="bar-wrap"><div id="battle-enemy-hp" class="bar enemy"></div><span id="battle-enemy-hp-text"></span></div>
+            <div id="battle-intent" class="intent"></div>
+            <div id="battle-enemy-status" class="statuses"></div>
+          </div>
+        </div>
+
+        <div id="battle-log" class="battle-log"></div>
+
+        <div class="battle-actions" id="battle-actions"></div>
+        <p class="hint">Read the boss's <strong>NEXT</strong> move and answer it. Every move spends <strong>stamina</strong> (⚡); you recover 24 each round and Defend refunds more. New moves unlock at Lv 3 · 4 · 5.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="scripts/utils/Helpers.js"></script>
+  <script src="scripts/types/Character.js"></script>
+  <script src="scripts/types/Platform.js"></script>
+  <script src="scripts/types/Rail.js"></script>
+  <script src="scripts/types/Crusher.js"></script>
+  <script src="scripts/types/Ramp.js"></script>
+  <script src="scripts/types/Gate.js"></script>
+  <script src="scripts/types/Conveyor.js"></script>
+  <script src="scripts/types/Crane.js"></script>
+  <script src="scripts/types/Collectible.js"></script>
+  <script src="scripts/types/Enemy.js"></script>
+  <script src="scripts/types/Battle.js"></script>
+  <script src="scripts/types/Player.js"></script>
+  <script src="scripts/controllers/AudioController.js"></script>
+  <script src="scripts/controllers/MusicController.js"></script>
+  <script src="scripts/controllers/InputController.js"></script>
+  <script src="scripts/controllers/EffectsController.js"></script>
+  <script src="scripts/controllers/DialogueController.js"></script>
+  <script src="scripts/controllers/HudController.js"></script>
+  <script src="scripts/controllers/StorageController.js"></script>
+  <script src="scripts/controllers/LevelController.js"></script>
+  <script src="scripts/controllers/InterludeLevel.js"></script>
+  <script src="scripts/controllers/BattleController.js"></script>
+  <script src="scripts/controllers/PerkController.js"></script>
+  <script src="scripts/controllers/RenderController.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>
